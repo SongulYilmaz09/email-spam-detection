@@ -1,19 +1,36 @@
-# DM-08: Email Spam Detection
+# Email Spam Detection
 
-## Project Overview
+**Course Project:** DM-08  
+**Dataset:** Spambase  
+**Objective:** Email Spam Classification and Data Quality Analysis
 
-This project aims to classify emails as spam or non-spam using machine learning. It also investigates how missing and unreliable features affect classification performance.
+## 1. Project Overview
 
-## Dataset
+This project focuses on developing machine learning models to classify emails as spam or non-spam using the Spambase dataset.
 
-- Source: UCI Machine Learning Repository
-- Dataset: Spambase (ID: 94)
-- Instances: 4,601
-- Input features: 57
-- Target: 1 = Spam, 0 = Non-spam
-- Total columns: 58
+In addition to baseline classification, the project investigates how missing and unreliable feature values affect model performance.
 
-## Technologies
+## 2. Dataset Description
+
+The Spambase dataset is obtained from the UCI Machine Learning Repository.
+
+| Property                | Value |
+| ----------------------- | ----- |
+| Total instances         | 4,601 |
+| Input features          | 57    |
+| Total columns           | 58    |
+| Spam emails             | 1,813 |
+| Non-spam emails         | 2,788 |
+| Original missing values | 0     |
+
+The target variable is defined as:
+
+- `0`: Non-spam
+- `1`: Spam
+
+Dataset source: https://archive.ics.uci.edu/dataset/94
+
+## 3. Technologies Used
 
 - Python
 - Pandas
@@ -22,44 +39,76 @@ This project aims to classify emails as spam or non-spam using machine learning.
 - Seaborn
 - Scikit-learn
 
-## Models
+## 4. Machine Learning Models
 
-- Logistic Regression
-- Random Forest
+The following baseline models are implemented:
 
-## Experiments
+1. **Logistic Regression**
+2. **Random Forest**
 
-- Baseline model evaluation
-- Random missing values: 10%, 30%, 50%
-- Noisy/unreliable values: 10%, 30%, 50%
-
-## Evaluation Metrics
+Model performance is evaluated using:
 
 - Accuracy
 - Precision
 - Recall
 - F1-score
 - ROC-AUC
-- Confusion Matrix
 
-## Project Structure
+## 5. Data Quality Experiments
+
+Two experimental scenarios are investigated.
+
+### 5.1 Missing Feature Values
+
+Randomly selected feature values in the test set are replaced with missing values at 10%, 30%, and 50% rates. Median imputation is used to handle missing values.
+
+### 5.2 Unreliable Feature Values
+
+Gaussian noise is added to randomly selected test-set feature values at 10%, 30%, and 50% rates to simulate unreliable data.
+
+## 6. Baseline Results
+
+| Model               | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+| ------------------- | -------: | --------: | -----: | -------: | ------: |
+| Logistic Regression |   92.94% |    92.09% | 89.81% |   90.93% |  97.02% |
+| Random Forest       |   94.46% |    93.09% | 92.84% |   92.97% |  98.38% |
+
+Random Forest achieved the best baseline performance, with an accuracy of 94.46% and an F1-score of 92.97%.
+
+## 7. Project Structure
 
 ```text
 email-spam-detection/
 ├── dataset/
 ├── src/
-│   └── run_project.py
+│   ├── run_project.py
+│   └── test_environment.py
 ├── results/
 │   ├── figures/
 │   └── tables/
 ├── report/
+│   └── first_submission_report.md
 ├── requirements.txt
 └── README.md
 ```
 
-## How to Run
+## 8. Installation and Execution
 
-Install dependencies:
+Clone the repository:
+
+```bash
+git clone https://github.com/SongulYilmaz09/email-spam-detection.git
+cd email-spam-detection
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+Install the required packages:
 
 ```bash
 pip install -r requirements.txt
@@ -71,22 +120,24 @@ Run the project:
 python src/run_project.py
 ```
 
-## Results
+The script generates model evaluation results, experimental tables, classification reports, and visualizations.
 
-- Tables are stored in `results/tables/`.
-- Figures are stored in `results/figures/`.
-- The first submission report is stored in `report/`.
+## 9. Results and Reports
 
-## Dataset Reference
+Generated outputs are stored in the `results/` directory.
 
-Hopkins, M., Reeber, E., Forman, G., & Suermondt, J. (1999). Spambase. UCI Machine Learning Repository.
+The technical report is available at:
 
-https://doi.org/10.24432/C53G6X
+`report/first_submission_report.md`
 
-Dataset license: CC BY 4.0.
+## 10. Team Members
 
-## Team Members
+- Songül Yılmaz
+- Team Member 2
+- Team Member 3
+- Team Member 4
 
-- Team Member 1:Songül Yılmaz
-- Team Member 2:Muhammet Emir Yıldız
-- Team Member 3:Mehmet Ali Külek
+## 11. References
+
+- UCI Machine Learning Repository: Spambase Dataset
+- Dataset DOI: 10.24432/C53G6X
