@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+    Non-spam       0.95      0.96      0.95       558
+        Spam       0.93      0.93      0.93       363
+
+    accuracy                           0.94       921
+   macro avg       0.94      0.94      0.94       921
+weighted avg       0.94      0.94      0.94       921
