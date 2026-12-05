@@ -59,6 +59,33 @@ The results showed that classification performance generally decreased as the de
 
 These experiments represent controlled simulations and do not indicate naturally occurring missing values in the original dataset.
 
+### Experimental Results
+
+The following table presents the performance of both models under different feature degradation levels.
+
+| Model               | Experiment              | Level | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+| ------------------- | ----------------------- | ----: | -------: | --------: | -----: | -------: | ------: |
+| Logistic Regression | Baseline                |    0% |   0.9294 |    0.9209 | 0.8981 |   0.9093 |  0.9702 |
+| Random Forest       | Baseline                |    0% |   0.9446 |    0.9309 | 0.9284 |   0.9297 |  0.9838 |
+| Logistic Regression | Random missing values   |   10% |   0.9197 |    0.9263 | 0.8650 |   0.8946 |  0.9638 |
+| Random Forest       | Random missing values   |   10% |   0.9435 |    0.9356 | 0.9201 |   0.9278 |  0.9830 |
+| Logistic Regression | Random missing values   |   30% |   0.8838 |    0.9076 | 0.7851 |   0.8419 |  0.9506 |
+| Random Forest       | Random missing values   |   30% |   0.9229 |    0.9345 | 0.8650 |   0.8984 |  0.9657 |
+| Logistic Regression | Random missing values   |   50% |   0.8339 |    0.8860 | 0.6639 |   0.7591 |  0.9273 |
+| Random Forest       | Random missing values   |   50% |   0.8762 |    0.9082 | 0.7631 |   0.8293 |  0.9357 |
+| Logistic Regression | Noisy/unreliable values |   10% |   0.8708 |    0.8408 | 0.8292 |   0.8350 |  0.9331 |
+| Random Forest       | Noisy/unreliable values |   10% |   0.9262 |    0.9226 | 0.8871 |   0.9045 |  0.9755 |
+| Logistic Regression | Noisy/unreliable values |   30% |   0.7904 |    0.7249 | 0.7548 |   0.7395 |  0.8813 |
+| Random Forest       | Noisy/unreliable values |   30% |   0.8686 |    0.8689 | 0.7851 |   0.8249 |  0.9375 |
+| Logistic Regression | Noisy/unreliable values |   50% |   0.7633 |    0.6854 | 0.7383 |   0.7109 |  0.8297 |
+| Random Forest       | Noisy/unreliable values |   50% |   0.8013 |    0.8571 | 0.5950 |   0.7024 |  0.8911 |
+
+### Discussion
+
+The experimental results indicate that Random Forest achieved better performance than Logistic Regression across the tested conditions. Both models experienced performance degradation as the percentage of missing or noisy feature values increased. Random Forest maintained a higher F1-score in all reported experiments, although its performance also decreased under severe feature degradation.
+
+These findings suggest that Random Forest was more robust than Logistic Regression in the controlled experiments conducted in this project.
+
 ## 6. Evaluation Metrics
 
 The following metrics were used:
