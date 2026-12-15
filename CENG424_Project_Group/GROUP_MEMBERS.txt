@@ -1,0 +1,11 @@
+CENG 424 - DM-08
+Project: Email Spam Detection
+
+1. Songül Yılmaz
+Student ID: 231504810
+
+2. Muhammet Emir Yıldız
+Student ID: 221504014
+
+3. Mehmet Ali Külek
+Student ID: 221504018

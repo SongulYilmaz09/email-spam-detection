@@ -1,143 +1,127 @@
-# Email Spam Detection
+# CENG 424 - DM-08 Email Spam Detection
 
-**Course Project:** DM-08  
-**Dataset:** Spambase  
-**Objective:** Email Spam Classification and Data Quality Analysis
+**Project:** Email Spam Detection and Data Quality Analysis  
+**Dataset:** UCI Spambase  
+**Python Version:** 3.14.11
 
 ## 1. Project Overview
 
-This project focuses on developing machine learning models to classify emails as spam or non-spam using the Spambase dataset.
+This project develops machine learning models to classify emails as spam or non-spam using the UCI Spambase dataset.
 
-In addition to baseline classification, the project investigates how missing and unreliable feature values affect model performance.
+It investigates how missing and unreliable feature values affect classification performance.
 
 ## 2. Dataset Description
 
-The Spambase dataset is obtained from the UCI Machine Learning Repository.
+The dataset is obtained from the UCI Machine Learning Repository.
 
-| Property                | Value |
-| ----------------------- | ----- |
-| Total instances         | 4,601 |
-| Input features          | 57    |
-| Total columns           | 58    |
-| Spam emails             | 1,813 |
-| Non-spam emails         | 2,788 |
-| Original missing values | 0     |
+| Property | Value |
+|---|---:|
+| Total instances | 4,601 |
+| Input features | 57 |
+| Total columns | 58 |
+| Spam emails | 1,813 |
+| Non-spam emails | 2,788 |
+| Original missing values | 0 |
 
-The target variable is defined as:
-
-- `0`: Non-spam
-- `1`: Spam
+Target variable:
+- 0: Non-spam
+- 1: Spam
 
 Dataset source: https://archive.ics.uci.edu/dataset/94
 
-## 3. Technologies Used
+## 3. Technologies and Dependencies
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
+- Python 3.14.11
+- NumPy 2.5.5
+- Pandas 3.1.2
+- Matplotlib 3.11.2
+- Seaborn 0.13.2
+- Scikit-learn 1.9.1
+
+See requirements.txt for pinned dependencies.
 
 ## 4. Machine Learning Models
 
-The following baseline models are implemented:
+Two classification models are implemented:
+1. Logistic Regression
+2. Random Forest
 
-1. **Logistic Regression**
-2. **Random Forest**
-
-Model performance is evaluated using:
-
+Evaluation metrics:
 - Accuracy
 - Precision
 - Recall
 - F1-score
 - ROC-AUC
 
-## 5. Data Quality Experiments
-
-Two experimental scenarios are investigated.
+## 5. Experimental Design
 
 ### 5.1 Missing Feature Values
 
-Randomly selected feature values in the test set are replaced with missing values at 10%, 30%, and 50% rates. Median imputation is used to handle missing values.
+Randomly selected feature cells in the test set are replaced with missing values at 10%, 30%, and 50% rates. Median imputation is used.
 
 ### 5.2 Unreliable Feature Values
 
-Gaussian noise is added to randomly selected test-set feature values at 10%, 30%, and 50% rates to simulate unreliable data.
+Gaussian noise is added to randomly selected test-set feature cells at 10%, 30%, and 50% rates.
+
+These percentages represent the proportion of affected feature cells, not the proportion of emails.
+
+### 5.3 Reproducibility
+
+- Random state: 42
+- Test set size: 20%
+- Data splitting: Stratified train-test split
+- Corruption is applied to the test set.
+- Models are trained using the original training data.
 
 ## 6. Baseline Results
 
-| Model               | Accuracy | Precision | Recall | F1-score | ROC-AUC |
-| ------------------- | -------: | --------: | -----: | -------: | ------: |
-| Logistic Regression |   92.94% |    92.09% | 89.81% |   90.93% |  97.02% |
-| Random Forest       |   94.46% |    93.09% | 92.84% |   92.97% |  98.38% |
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression | 92.94% | 92.09% | 89.81% | 90.93% | 97.02% |
+| Random Forest | 94.46% | 93.09% | 92.84% | 92.97% | 98.38% |
 
-Random Forest achieved the best baseline performance, with an accuracy of 94.46% and an F1-score of 92.97%.
+Random Forest achieved stronger baseline performance across the reported metrics.
 
-## 7. Project Structure
+## 7. Installation and Execution
 
-```text
-email-spam-detection/
-├── dataset/
-├── src/
-│   ├── run_project.py
-│   └── test_environment.py
-├── results/
-│   ├── figures/
-│   └── tables/
-├── report/
-│   └── first_submission_report.md
-├── requirements.txt
-└── README.md
-```
+Create a virtual environment:
 
-## 8. Installation and Execution
+    python -m venv .venv
 
-Clone the repository:
+Activate it on macOS/Linux:
 
-```bash
-git clone https://github.com/SongulYilmaz09/email-spam-detection.git
-cd email-spam-detection
-```
+    source .venv/bin/activate
 
-Create and activate a virtual environment:
+Install dependencies:
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-```
+    pip install -r requirements.txt
 
-Install the required packages:
+Run the environment check:
 
-```bash
-pip install -r requirements.txt
-```
+    python src/test_environment.py
 
-Run the project:
+Run the experiments from the project root:
 
-```bash
-python src/run_project.py
-```
+    python src/run_project.py
 
-The script generates model evaluation results, experimental tables, classification reports, and visualizations.
+The script reads the dataset from the dataset directory and generates results, tables, figures, predictions, configuration files, and logs.
 
-## 9. Results and Reports
+## 8. Results
 
-Generated outputs are stored in the `results/` directory.
+Generated outputs are stored in the results directory:
+- figures/
+- tables/
+- predictions/
+- config/
+- logs/
 
-The technical report is available at:
+The report directory contains the first-submission report and the generated run summary. The final report is provided separately in the submission package.
 
-`report/first_submission_report.md`
+## 9. Team Members
 
-## 10. Team Members
+See GROUP_MEMBERS.txt.
 
-- Songül Yılmaz
-- Team Member 2
-- Team Member 3
-- Team Member 4
-
-## 11. References
+## 10. References
 
 - UCI Machine Learning Repository: Spambase Dataset
-- Dataset DOI: 10.24432/C53G6X
+- DOI: 10.24432/C53G6X

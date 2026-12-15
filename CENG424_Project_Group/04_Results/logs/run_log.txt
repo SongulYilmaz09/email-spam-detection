@@ -1,0 +1,58 @@
+Run started: 2026-12-14T20:18:09.888353+00:00
+=================================================================
+DM-08 | EMAIL SPAM DETECTION
+=================================================================
+Dataset shape: 4601 rows x 58 columns
+Features: 57
+Missing cells in original data: 0
+Class counts:
+       class  count  percentage
+Non-spam (0)   2788        60.6
+    Spam (1)   1813        39.4
+Duplicate record analysis:
+ total_records  duplicate_records_after_first_occurrence  unique_records  duplicates_removed                                      handling
+          4601                                       391            4210                   0 Duplicates retained; no records were removed.
+Environment:
+{
+  "run_timestamp_utc": "2026-12-14T20:18:09.888456+00:00",
+  "python_version": "3.14.11",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "numpy_version": "2.5.5",
+  "pandas_version": "3.1.2",
+  "matplotlib_version": "3.11.2",
+  "seaborn_version": "0.13.2",
+  "scikit_learn_version": "1.9.1",
+  "random_state": 42,
+  "test_size": 0.2
+}
+Baseline trained: Logistic Regression
+Baseline trained: Random Forest
+
+Experiment results:
+              model              experiment level  accuracy  precision  recall     f1  roc_auc
+Logistic Regression                Baseline    0%    0.9294     0.9209  0.8981 0.9093   0.9702
+      Random Forest                Baseline    0%    0.9446     0.9309  0.9284 0.9297   0.9838
+Logistic Regression   Random missing values   10%    0.9197     0.9263  0.8650 0.8946   0.9638
+      Random Forest   Random missing values   10%    0.9435     0.9356  0.9201 0.9278   0.9830
+Logistic Regression   Random missing values   30%    0.8838     0.9076  0.7851 0.8419   0.9506
+      Random Forest   Random missing values   30%    0.9229     0.9345  0.8650 0.8984   0.9657
+Logistic Regression   Random missing values   50%    0.8339     0.8860  0.6639 0.7591   0.9273
+      Random Forest   Random missing values   50%    0.8762     0.9082  0.7631 0.8293   0.9357
+Logistic Regression Noisy/unreliable values   10%    0.8708     0.8408  0.8292 0.8350   0.9331
+      Random Forest Noisy/unreliable values   10%    0.9262     0.9226  0.8871 0.9045   0.9755
+Logistic Regression Noisy/unreliable values   30%    0.7904     0.7249  0.7548 0.7395   0.8813
+      Random Forest Noisy/unreliable values   30%    0.8686     0.8689  0.7851 0.8249   0.9375
+Logistic Regression Noisy/unreliable values   50%    0.7633     0.6854  0.7383 0.7109   0.8297
+      Random Forest Noisy/unreliable values   50%    0.8013     0.8571  0.5950 0.7024   0.8911
+
+Prediction records saved: 12894 rows
+Unique experiment/model combinations: 14
+
+Completed successfully.
+Report: /Users/songulyilmaz/Desktop/email-spam-detection/CENG424_Project_Group/04_Results/run_summary.md
+Tables: /Users/songulyilmaz/Desktop/email-spam-detection/CENG424_Project_Group/04_Results/tables
+Predictions: /Users/songulyilmaz/Desktop/email-spam-detection/CENG424_Project_Group/04_Results/predictions
+Configuration: /Users/songulyilmaz/Desktop/email-spam-detection/CENG424_Project_Group/04_Results/config
+Logs: /Users/songulyilmaz/Desktop/email-spam-detection/CENG424_Project_Group/04_Results/logs
+Figures: /Users/songulyilmaz/Desktop/email-spam-detection/CENG424_Project_Group/05_Figures
+Run finished: 2026-12-14T20:18:12.651811+00:00

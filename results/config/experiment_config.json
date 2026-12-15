@@ -1,0 +1,61 @@
+{
+    "project": "DM-08 Email Spam Detection",
+    "dataset": "UCI Spambase",
+    "dataset_file": "dataset/spambase.data",
+    "feature_names_file": "dataset/spambase.names",
+    "target_column": "spam",
+    "target_labels": {
+        "0": "Non-spam",
+        "1": "Spam"
+    },
+    "random_state": 42,
+    "test_size": 0.2,
+    "split": {
+        "method": "train_test_split",
+        "stratified": true,
+        "training_fraction": 0.8,
+        "test_fraction": 0.2
+    },
+    "models": {
+        "Logistic Regression": {
+            "imputation": "median",
+            "scaling": "StandardScaler",
+            "max_iter": 2000,
+            "random_state": 42
+        },
+        "Random Forest": {
+            "imputation": "median",
+            "n_estimators": 250,
+            "class_weight": "balanced",
+            "random_state": 42,
+            "n_jobs": -1
+        }
+    },
+    "missing_value_experiment": {
+        "levels_percent": [
+            10,
+            30,
+            50
+        ],
+        "corruption_scope": "random feature cells in test set only",
+        "imputation": "median learned within each model pipeline from training data"
+    },
+    "unreliable_value_experiment": {
+        "levels_percent": [
+            10,
+            30,
+            50
+        ],
+        "corruption_scope": "random feature cells in test set only",
+        "noise_distribution": "Gaussian",
+        "noise_mean": 0,
+        "noise_scale": "training-set standard deviation per feature"
+    },
+    "metrics": [
+        "accuracy",
+        "precision",
+        "recall",
+        "f1",
+        "roc_auc"
+    ]
+}

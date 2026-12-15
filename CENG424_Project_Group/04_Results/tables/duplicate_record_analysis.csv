@@ -1,0 +1,2 @@
+total_records,duplicate_records_after_first_occurrence,unique_records,duplicates_removed,handling
+4601,391,4210,0,Duplicates retained; no records were removed.

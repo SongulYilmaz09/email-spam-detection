@@ -1,0 +1,7 @@
+Dataset: Spambase
+Source: UCI Machine Learning Repository
+URL: https://archive.ics.uci.edu/dataset/94
+DOI: 10.24432/C53G6X
+Instances: 4601
+Features: 57
+Target: spam (0 = non-spam, 1 = spam)
