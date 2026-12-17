@@ -135,7 +135,6 @@ The technical report is available at:
 - Songül Yılmaz
 - Muhammet Emir Yıldız
 - Mehmet Ali Külek
-- Team Member 4
 
 ## 11. References
 
