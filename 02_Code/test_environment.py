@@ -14,5 +14,5 @@ print("Matplotlib:", matplotlib.__version__)
 print("Seaborn:", sns.__version__)
 print("Scikit-learn:", sklearn.__version__)
 
-data_file = Path(__file__).resolve().parents[1] / "dataset" / "spambase.data"
+data_file = Path(__file__).resolve().parents[1] / "03_Datasets" / "spambase.data"
 print("Spambase dataset found:", data_file.exists())

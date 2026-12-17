@@ -1,10 +1,10 @@
 """
 DM-08 Email Spam Detection
-First submission: dataset analysis, preprocessing, baseline models,
-initial missing/unreliable-feature experiments, tables, figures, and report.
+Dataset analysis, preprocessing, baseline models, missing/unreliable-feature
+experiments, saved predictions/labels, tables, figures, and report.
 
 Run from the repository root:
-    python src/run_project.py
+    python 02_Code/run_project.py
 """
 
 from pathlib import Path
@@ -13,6 +13,8 @@ import warnings
 
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -30,13 +32,14 @@ from sklearn.metrics import (
 warnings.filterwarnings("ignore", category=FutureWarning)
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = ROOT / "dataset" / "spambase.data"
-NAMES_PATH = ROOT / "dataset" / "spambase.names"
-TABLE_DIR = ROOT / "results" / "tables"
-FIGURE_DIR = ROOT / "results" / "figures"
-REPORT_DIR = ROOT / "report"
+DATA_PATH = ROOT / "03_Datasets" / "spambase.data"
+NAMES_PATH = ROOT / "03_Datasets" / "spambase.names"
+TABLE_DIR = ROOT / "04_Results" / "tables"
+PRED_DIR = ROOT / "04_Results" / "predictions"
+FIGURE_DIR = ROOT / "05_Figures"
+REPORT_DIR = ROOT / "01_Report"
 
-for folder in (TABLE_DIR, FIGURE_DIR, REPORT_DIR):
+for folder in (TABLE_DIR, PRED_DIR, FIGURE_DIR, REPORT_DIR):
     folder.mkdir(parents=True, exist_ok=True)
 
 RANDOM_STATE = 42
@@ -63,7 +66,7 @@ def load_data():
     if not DATA_PATH.exists():
         raise FileNotFoundError(
             f"Dataset not found: {DATA_PATH}\n"
-            "Download and extract spambase.zip into the dataset folder."
+            "Ensure spambase.data and spambase.names are in 03_Datasets/."
         )
     columns = load_feature_names()
     data = pd.read_csv(DATA_PATH, header=None, names=columns)
@@ -98,10 +101,11 @@ def build_models():
     }
 
 
-def calculate_metrics(model, X_test, y_test, model_name, experiment, level):
+def evaluate_experiment(model, X_test, y_test, model_name, experiment, level):
     predictions = model.predict(X_test)
     probabilities = model.predict_proba(X_test)[:, 1]
-    return {
+
+    metrics_row = {
         "model": model_name,
         "experiment": experiment,
         "level": level,
@@ -111,6 +115,17 @@ def calculate_metrics(model, X_test, y_test, model_name, experiment, level):
         "f1": f1_score(y_test, predictions, zero_division=0),
         "roc_auc": roc_auc_score(y_test, probabilities)
     }
+
+    pred_rows = pd.DataFrame({
+        "sample_index": y_test.index,
+        "model": model_name,
+        "experiment": experiment,
+        "level": level,
+        "actual_label": y_test.to_numpy(),
+        "predicted_label": predictions,
+        "spam_probability": probabilities
+    })
+    return metrics_row, pred_rows
 
 
 def main():
@@ -122,7 +137,6 @@ def main():
     X = df.drop(columns="spam")
     y = df["spam"].astype(int)
 
-    # Dataset analysis
     missing_by_column = df.isna().sum()
     summary = pd.DataFrame({
         "data_type": df.dtypes.astype(str),
@@ -149,7 +163,6 @@ def main():
     print("Class counts:")
     print(class_summary.to_string(index=False))
 
-    # Visualizations
     sns.set_theme()
     plt.figure(figsize=(6, 4))
     sns.barplot(data=class_summary, x="class", y="count")
@@ -169,7 +182,6 @@ def main():
     plt.savefig(FIGURE_DIR / "missing_values.png", dpi=160)
     plt.close()
 
-    # Train/test split: stratification preserves class proportions.
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
     )
@@ -177,19 +189,18 @@ def main():
     models = build_models()
     fitted_models = {}
     results = []
+    all_predictions = []
 
-    # Baseline models
     for name, model in models.items():
         model.fit(X_train, y_train)
         fitted_models[name] = model
-        results.append(calculate_metrics(
+        m_row, p_rows = evaluate_experiment(
             model, X_test, y_test, name, "Baseline", "0%"
-        ))
+        )
+        results.append(m_row)
+        all_predictions.append(p_rows)
         print(f"Baseline trained: {name}")
 
-    # Test-time missing-feature experiments.
-    # Models are trained on the original training set; only test feature
-    # values are randomly masked. The pipeline imputes using training medians.
     rng = np.random.default_rng(RANDOM_STATE)
     missing_levels = [10, 30, 50]
     for percent in missing_levels:
@@ -197,14 +208,13 @@ def main():
         mask = rng.random(X_corrupted.shape) < (percent / 100)
         X_corrupted = X_corrupted.mask(mask)
         for name, model in fitted_models.items():
-            results.append(calculate_metrics(
+            m_row, p_rows = evaluate_experiment(
                 model, X_corrupted, y_test, name, "Random missing values",
                 f"{percent}%"
-            ))
+            )
+            results.append(m_row)
+            all_predictions.append(p_rows)
 
-    # Test-time unreliable-feature experiments.
-    # Randomly selected cells receive Gaussian noise scaled by each feature's
-    # standard deviation. This is a controlled simulation, not real-world data.
     noise_levels = [10, 30, 50]
     train_std = X_train.std().replace(0, 1).fillna(1)
     for percent in noise_levels:
@@ -221,17 +231,24 @@ def main():
             noisy_values, columns=X_test.columns, index=X_test.index
         )
         for name, model in fitted_models.items():
-            results.append(calculate_metrics(
+            m_row, p_rows = evaluate_experiment(
                 model, X_noisy, y_test, name, "Noisy/unreliable values",
                 f"{percent}%"
-            ))
+            )
+            results.append(m_row)
+            all_predictions.append(p_rows)
 
     results_df = pd.DataFrame(results)
     results_df.to_csv(TABLE_DIR / "model_experiment_results.csv", index=False)
+
+    predictions_df = pd.concat(all_predictions, ignore_index=True)
+    predictions_df.to_csv(
+        PRED_DIR / "experiment_predictions_and_labels.csv", index=False
+    )
+
     print("\nExperiment results:")
     print(results_df.round(4).to_string(index=False))
 
-    # Baseline classification reports and confusion matrices
     for name, model in fitted_models.items():
         predictions = model.predict(X_test)
         safe_name = name.lower().replace(" ", "_")
@@ -255,7 +272,6 @@ def main():
         plt.savefig(FIGURE_DIR / f"{safe_name}_confusion_matrix.png", dpi=160)
         plt.close()
 
-    # Random Forest feature importance
     rf = fitted_models["Random Forest"].named_steps["model"]
     importances = pd.DataFrame({
         "feature": X.columns,
@@ -275,7 +291,6 @@ def main():
     plt.savefig(FIGURE_DIR / "top_feature_importance.png", dpi=160)
     plt.close()
 
-    # Short, evidence-based report generated from actual run results.
     baseline = results_df[results_df["experiment"] == "Baseline"].copy()
     best_row = baseline.sort_values("f1", ascending=False).iloc[0]
     missing_original = int(df.isna().sum().sum())
@@ -287,7 +302,7 @@ def main():
         "how missing or unreliable feature values affect classification performance.",
         "",
         "## 2. Dataset overview",
-        f"- Source file: `dataset/spambase.data` (UCI Spambase).",
+        "- Source file: `03_Datasets/spambase.data` (UCI Spambase).",
         f"- Number of records: **{len(df)}**.",
         f"- Number of input features: **{X.shape[1]}**.",
         f"- Number of columns including target: **{df.shape[1]}**.",
@@ -326,15 +341,16 @@ def main():
                     "recall", "f1", "roc_auc"]].round(4).to_string(index=False),
         "",
         "## 6. Figures and output files",
-        "- `results/figures/class_distribution.png`",
-        "- `results/figures/missing_values.png`",
-        "- `results/figures/logistic_regression_confusion_matrix.png`",
-        "- `results/figures/random_forest_confusion_matrix.png`",
-        "- `results/figures/top_feature_importance.png`",
-        "- `results/tables/dataset_feature_summary.csv`",
-        "- `results/tables/class_distribution.csv`",
-        "- `results/tables/model_experiment_results.csv`",
-        "- `results/tables/random_forest_feature_importance.csv`",
+        "- `05_Figures/class_distribution.png`",
+        "- `05_Figures/missing_values.png`",
+        "- `05_Figures/logistic_regression_confusion_matrix.png`",
+        "- `05_Figures/random_forest_confusion_matrix.png`",
+        "- `05_Figures/top_feature_importance.png`",
+        "- `04_Results/tables/dataset_feature_summary.csv`",
+        "- `04_Results/tables/class_distribution.csv`",
+        "- `04_Results/tables/model_experiment_results.csv`",
+        "- `04_Results/tables/random_forest_feature_importance.csv`",
+        "- `04_Results/predictions/experiment_predictions_and_labels.csv`",
         "",
         "## 7. Limitations and next steps",
         "These are initial results from one stratified hold-out split. The feature "
@@ -357,6 +373,7 @@ def main():
     print("\nCompleted successfully.")
     print(f"Report: {REPORT_DIR / 'first_submission_report.md'}")
     print(f"Tables: {TABLE_DIR}")
+    print(f"Predictions: {PRED_DIR}")
     print(f"Figures: {FIGURE_DIR}")
 
 

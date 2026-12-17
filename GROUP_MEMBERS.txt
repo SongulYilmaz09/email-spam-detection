@@ -1,0 +1,24 @@
+CENG 424 Data Mining - Group Members and Contributions
+Project: DM-08 Email Spam Detection (UCI Spambase Dataset)
+
+1. Songul Yilmaz
+- Student ID: 231504810
+- Role / Responsibilities: Project coordination, core pipeline implementation, experimental evaluation, and technical reporting
+- Completed Tasks:
+  * Set up the initial repository structure, data loading/preprocessing, and baseline Logistic Regression and Random Forest pipelines.
+  * Implemented controlled test-time missing-value (10%, 30%, 50%) and Gaussian noise (10%, 30%, 50%) experiments and generated result tables, figures, and initial reports.
+  * Authored and refined the technical report and project documentation across submissions.
+
+2. Muhammet Emir Yildiz
+- Student ID: 221504014
+- Role / Responsibilities: Data analysis, experimental review, and technical report support
+- Completed Tasks:
+  * Reviewed dataset characteristics, class distribution, duplicate-record observations, and evaluation metrics across baseline and corruption experiments.
+  * Contributed to interpreting experimental comparisons, model robustness trade-offs, and limitations/future work sections in the report.
+
+3. Mehmet Ali Kulek
+- Student ID: 221504018
+- Role / Responsibilities: Environment verification, documentation alignment, and repository checks
+- Completed Tasks:
+  * Updated team member details and documentation consistency in README.md.
+  * Added dataset availability output to the environment verification script and ran local setup and test checks.
