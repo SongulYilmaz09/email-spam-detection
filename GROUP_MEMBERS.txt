@@ -20,5 +20,6 @@ Project: DM-08 Email Spam Detection (UCI Spambase Dataset)
 - Student ID: 221504018
 - Role / Responsibilities: Environment verification, documentation alignment, and repository checks
 - Completed Tasks:
-  * Updated team member details and documentation consistency in README.md.
-  * Added dataset availability output to the environment verification script and ran local setup and test checks.
+  - Updated team member details and documentation consistency in README.md and added DEVELOPMENT_HISTORY.md.
+  - Added dataset availability output to test_environment.py and ran local setup and test checks.
+  - Reorganized folders to match the final submission structure, updated file paths in run_project.py, and verified the final run.
