@@ -133,8 +133,8 @@ The technical report is available at:
 ## 10. Team Members
 
 - Songül Yılmaz
-- Team Member 2
-- Team Member 3
+- Muhammet Emir Yıldız
+- Mehmet Ali Külek
 - Team Member 4
 
 ## 11. References
