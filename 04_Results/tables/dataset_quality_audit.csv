@@ -1,0 +1,14 @@
+metric,value
+total_records,4601.0
+total_columns,58.0
+input_features,57.0
+missing_cells,0.0
+duplicate_occurrences,391.0
+unique_records,4210.0
+duplicate_percentage,8.5
+non_spam_records,2788.0
+spam_records,1813.0
+non_spam_percentage,60.6
+spam_percentage,39.4
+duplicate_non_spam,257.0
+duplicate_spam,134.0
